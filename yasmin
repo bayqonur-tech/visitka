@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Story</title>
+    <style>
+        * { transition: all 0.3s ease; }
+        
+        body {
+            margin: 0;
+            background: #0d0d0d;
+            color: #ffffff;
+            font-family: -apple-system, system-ui, sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .container {
+            text-align: center;
+            max-width: 400px;
+            width: 90%;
+            padding: 20px;
+        }
+
+        h1 {
+            font-size: 22px;
+            font-weight: 500;
+            margin-bottom: 30px;
+            line-height: 1.4;
+        }
+
+        .option-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .btn {
+            background: #1a1a1a;
+            color: #ccc;
+            border: 1px solid #333;
+            padding: 16px;
+            border-radius: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            width: 100%;
+            font-size: 16px;
+        }
+
+        .btn:hover {
+            background: #222;
+            border-color: #555;
+            color: #fff;
+        }
+
+        .btn-main {
+            background: #ff4d6d;
+            color: white;
+            border: none;
+            font-weight: 600;
+        }
+
+        .hidden {
+            display: none;
+            opacity: 0;
+        }
+
+        #noBtn {
+            position: relative;
+            background: #222;
+        }
+
+        .progress {
+            font-size: 12px;
+            color: #555;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div id="step1">
+            <div class="progress">Вопрос 1 из 4</div>
+            <h1>Где было наше первое свидание?</h1>
+            <div class="option-list">
+                <button class="btn" onclick="next(2)">Карлыгаш</button>
+                <button class="btn" onclick="next(2)">Афиша</button>
+                <button class="btn" onclick="next(2)">Fika</button>
+            </div>
+        </div>
+
+        <div id="step2" class="hidden">
+            <div class="progress">Вопрос 2 из 4</div>
+            <h1>Кто кого поцеловал первым?</h1>
+            <div class="option-list">
+                <button class="btn" onclick="next(3)">Олжас</button>
+                <button class="btn" onclick="next(3)">Ясмин</button>
+            </div>
+        </div>
+
+        <div id="step3" class="hidden">
+            <div class="progress">Вопрос 3 из 4</div>
+            <h1>Когда я впервые написал тебе?</h1>
+            <div class="option-list">
+                <button class="btn" onclick="next(4)">25 января</button>
+                <button class="btn" onclick="next(4)">23 января</button>
+                <button class="btn" onclick="next(4)">26 января</button>
+            </div>
+        </div>
+
+        <div id="step4" class="hidden">
+            <div class="progress">Последний вопрос</div>
+            <h1 id="finalTitle">Будешь ли ты моей девушкой?</h1>
+            <div style="display: flex; gap: 15px; justify-content: center; align-items: center; margin-top: 20px;">
+                <button class="btn btn-main" style="width: 120px;" onclick="finish()">Да</button>
+                <button class="btn" id="noBtn" style="width: 120px;" onmouseover="moveNo()">Нет</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function next(step) {
+            // Скрываем все шаги
+            for(let i=1; i<=4; i++) {
+                document.getElementById('step'+i).classList.add('hidden');
+            }
+            // Показываем нужный
+            const nextStep = document.getElementById('step'+step);
+            nextStep.classList.remove('hidden');
+            setTimeout(() => { nextStep.style.opacity = '1'; }, 50);
+        }
+
+        function moveNo() {
+            const b = document.getElementById('noBtn');
+            const x = Math.random() * (window.innerWidth - 100);
+            const y = Math.random() * (window.innerHeight - 50);
+            b.style.position = 'fixed';
+            b.style.left = x + 'px';
+            b.style.top = y + 'px';
+        }
+
+        function finish() {
+            document.getElementById('finalTitle').innerHTML = "Я очень счастлив! ❤️<br><span style='font-size: 16px; color: #888; font-weight: normal;'>Это лучший ответ.</span>";
+            document.getElementById('noBtn').style.display = 'none';
+            document.querySelector('.btn-main').style.display = 'none';
+            document.querySelector('.progress').style.display = 'none';
+        }
+    </script>
+</body>
+</html>
